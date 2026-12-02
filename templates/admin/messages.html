@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}پیام‌های تماس | سارای فیلم{% endblock %}
+
+{% block content %}
+<div class="container admin-page">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+        <h1><i class="fa-solid fa-envelope"></i> پیام‌های تماس</h1>
+        <a href="/admin" class="btn-outline">بازگشت به داشبورد</a>
+    </div>
+
+    <div class="reviews-list">
+        {% for msg in messages %}
+            <div class="profile-box" style="margin-bottom: 15px;">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                    <strong style="color: var(--primary);">{{ msg.name }} ({{ msg.contact }})</strong>
+                    <span style="color: var(--muted); font-size: 12px;">{{ msg.created_at.strftime('%Y/%m/%d - %H:%M') }}</span>
+                </div>
+                <p style="margin-bottom: 15px; color: var(--text);">{{ msg.message }}</p>
+                
+                {% if msg.reply %}
+                    <div style="background: var(--card-2); padding: 15px; border-radius: 10px; border-right: 3px solid #10b981;">
+                        <strong style="color: #10b981; font-size: 13px;">پاسخ شما:</strong>
+                        <p style="color: var(--muted); margin-top: 5px;">{{ msg.reply }}</p>
+                    </div>
+                {% else %}
+                    <form method="POST" action="/admin/messages/reply/{{ msg.id }}" style="display: flex; gap: 10px; align-items: flex-start;">
+                        <textarea name="reply_text" rows="1" placeholder="پاسخ خود را بنویسید..." required style="flex: 1; padding: 10px; border-radius: 10px; border: 1px solid var(--border); background: var(--card-2); color: var(--text); font-family: inherit;"></textarea>
+                        <button type="submit" class="btn-primary" style="padding: 10px 20px;">ارسال</button>
+                    </form>
+                {% endif %}
+            </div>
+        {% else %}
+            <p class="empty">هیچ پیامی وجود ندارد.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

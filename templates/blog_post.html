@@ -1,0 +1,97 @@
+
+{% extends "base.html" %}
+
+{% block title %}{{ post.title }} | سارای فیلم{% endblock %}
+
+{% block head %}
+<style>
+    .article-page {
+        max-width: 850px;
+        margin: 0 auto;
+        padding: 55px 20px;
+    }
+
+    .article-header {
+        margin-bottom: 30px;
+    }
+
+    .article-label {
+        color: var(--primary);
+        font-size: 13px;
+        font-weight: bold;
+        margin-bottom: 15px;
+    }
+
+    .article-header h1 {
+        font-size: clamp(25px, 5vw, 38px);
+        line-height: 1.8;
+        margin-bottom: 20px;
+    }
+
+    .article-meta {
+        color: var(--muted);
+        font-size: 13px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 18px;
+    }
+
+    .article-content {
+        background: var(--card, #1a1a2e);
+        border: 1px solid rgba(255,255,255,.07);
+        border-radius: 18px;
+        padding: clamp(20px, 5vw, 40px);
+        color: var(--text);
+        font-size: 16px;
+        line-height: 2.4;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+    }
+
+    .article-actions {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 15px;
+        margin-top: 30px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<article class="article-page">
+
+    <header class="article-header">
+        <div class="article-label">وبلاگ سارای فیلم</div>
+
+        <h1>{{ post.title }}</h1>
+
+        <div class="article-meta">
+            <span>
+                <i class="fa-regular fa-user"></i>
+                {{ post.author or "تیم سارای فیلم" }}
+            </span>
+
+            <span>
+                <i class="fa-regular fa-calendar"></i>
+                {{ post.created_at.strftime('%Y/%m/%d') }}
+            </span>
+        </div>
+    </header>
+
+    <div class="article-content">{{ post.content }}</div>
+
+    <div class="article-actions">
+        <a href="{{ url_for('blog') }}" class="btn-outline">
+            <i class="fa-solid fa-arrow-right"></i>
+            بازگشت به وبلاگ
+        </a>
+
+        <a href="/" class="btn-primary">
+            مشاهده فروشگاه
+        </a>
+    </div>
+
+</article>
+{% endblock %}

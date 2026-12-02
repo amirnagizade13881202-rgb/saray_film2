@@ -1,0 +1,267 @@
+
+{% extends "base.html" %}
+
+{% block title %}مدیریت وبلاگ | سارای فیلم{% endblock %}
+
+{% block head %}
+<style>
+    .blog-admin-page {
+        max-width: 1150px;
+        margin: auto;
+        padding: 35px 20px;
+    }
+
+    .blog-admin-box {
+        background: var(--card, #1a1a2e);
+        padding: 25px;
+        border-radius: 16px;
+        margin: 25px 0;
+        border: 1px solid rgba(255,255,255,.07);
+    }
+
+    .blog-admin-box h2 {
+        margin-bottom: 20px;
+    }
+
+    .blog-admin-form {
+        display: grid;
+        gap: 15px;
+    }
+
+    .blog-admin-form input,
+    .blog-admin-form textarea {
+        width: 100%;
+        padding: 13px;
+        border-radius: 9px;
+        border: 1px solid rgba(255,255,255,.12);
+        background: #10101b;
+        color: white;
+        font-family: inherit;
+        outline: none;
+    }
+
+    .blog-admin-form input:focus,
+    .blog-admin-form textarea:focus {
+        border-color: var(--primary);
+    }
+
+    .blog-admin-form textarea {
+        resize: vertical;
+        line-height: 2;
+    }
+
+    .blog-admin-list {
+        display: grid;
+        gap: 18px;
+    }
+
+    .blog-admin-item {
+        background: var(--card, #1a1a2e);
+        border: 1px solid rgba(255,255,255,.08);
+        border-radius: 15px;
+        padding: 22px;
+    }
+
+    .blog-admin-item h3 {
+        margin-bottom: 8px;
+        color: var(--primary);
+    }
+
+    .blog-admin-meta {
+        color: var(--muted);
+        font-size: 12px;
+        margin-bottom: 18px;
+    }
+
+    .blog-admin-item textarea {
+        min-height: 180px;
+    }
+
+    .blog-admin-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 15px;
+    }
+
+    .btn-danger {
+        background: #dc2626;
+        color: white;
+        border: 0;
+        padding: 11px 18px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-family: inherit;
+    }
+
+    .btn-danger:hover {
+        background: #b91c1c;
+    }
+
+    .blog-admin-empty {
+        text-align: center;
+        padding: 35px;
+        color: var(--muted);
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="blog-admin-page">
+
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:15px;">
+        <h1>
+            <i class="fa-solid fa-pen-nib"></i>
+            مدیریت وبلاگ
+        </h1>
+
+        <a href="{{ url_for('admin_dashboard') }}" class="btn-outline">
+            بازگشت به پنل مدیریت
+        </a>
+    </div>
+
+    <section class="blog-admin-box">
+        <h2>
+            <i class="fa-solid fa-plus"></i>
+            انتشار مقاله جدید
+        </h2>
+
+        <form method="POST" action="{{ url_for('admin_blog') }}" class="blog-admin-form">
+
+            <input
+                type="text"
+                name="title"
+                placeholder="عنوان مقاله"
+                maxlength="200"
+                required
+            >
+
+            <input
+                type="text"
+                name="slug"
+                placeholder="نامک انگلیسی، مثال: gift-ideas"
+                maxlength="200"
+                dir="ltr"
+                required
+            >
+
+            <input
+                type="text"
+                name="author"
+                placeholder="نام نویسنده (اختیاری)"
+            >
+
+            <textarea
+                name="content"
+                rows="10"
+                placeholder="متن کامل مقاله را بنویسید..."
+                required
+            ></textarea>
+
+            <button type="submit" class="btn-primary">
+                <i class="fa-solid fa-paper-plane"></i>
+                انتشار مقاله
+            </button>
+
+        </form>
+    </section>
+
+    <h2 style="margin:30px 0 20px;">
+        مقاله‌های منتشرشده
+        <span style="color:var(--muted); font-size:14px;">
+            ({{ posts|length }})
+        </span>
+    </h2>
+
+    <div class="blog-admin-list">
+
+        {% for post in posts %}
+            <section class="blog-admin-item">
+
+                <h3>{{ post.title }}</h3>
+
+                <div class="blog-admin-meta">
+                    <span>نامک: {{ post.slug }}</span>
+                    |
+                    <span>تاریخ: {{ post.created_at.strftime('%Y/%m/%d') }}</span>
+                </div>
+
+                <form
+                    method="POST"
+                    action="{{ url_for('admin_edit_blog', post_id=post.id) }}"
+                    class="blog-admin-form"
+                >
+
+                    <input
+                        type="text"
+                        name="title"
+                        value="{{ post.title }}"
+                        maxlength="200"
+                        required
+                    >
+
+                    <input
+                        type="text"
+                        name="slug"
+                        value="{{ post.slug }}"
+                        maxlength="200"
+                        dir="ltr"
+                        required
+                    >
+
+                    <input
+                        type="text"
+                        name="author"
+                        value="{{ post.author or 'تیم سارای فیلم' }}"
+                        placeholder="نام نویسنده"
+                    >
+
+                    <textarea
+                        name="content"
+                        rows="8"
+                        required
+                    >{{ post.content }}</textarea>
+
+                    <div class="blog-admin-actions">
+
+                        <button type="submit" class="btn-primary">
+                            <i class="fa-solid fa-save"></i>
+                            ذخیره تغییرات
+                        </button>
+
+                        <a
+                            href="{{ url_for('blog_post', slug=post.slug) }}"
+                            class="btn-outline"
+                            target="_blank"
+                        >
+                            <i class="fa-solid fa-eye"></i>
+                            مشاهده مقاله
+                        </a>
+
+                    </div>
+                </form>
+
+                <form
+                    method="POST"
+                    action="{{ url_for('admin_delete_blog', post_id=post.id) }}"
+                    onsubmit="return confirm('از حذف این مقاله مطمئن هستید؟');"
+                    style="margin-top:12px;"
+                >
+                    <button type="submit" class="btn-danger">
+                        <i class="fa-solid fa-trash"></i>
+                        حذف مقاله
+                    </button>
+                </form>
+
+            </section>
+        {% else %}
+            <div class="blog-admin-empty">
+                <i class="fa-regular fa-newspaper" style="font-size:35px;"></i>
+                <p>هنوز مقاله‌ای منتشر نکرده‌ای.</p>
+            </div>
+        {% endfor %}
+
+    </div>
+
+</div>
+{% endblock %}

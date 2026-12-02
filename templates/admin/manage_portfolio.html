@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}مدیریت نمونه کارها | سارای فیلم{% endblock %}
+{% block content %}
+<div class="container admin-page">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+        <h1><i class="fa-solid fa-images"></i> مدیریت نمونه کارها</h1>
+        <a href="/admin" class="btn-outline">بازگشت</a>
+    </div>
+    
+    <div class="admin-form-box">
+        <h3>افزودن نمونه کار جدید</h3>
+        <form method="POST" class="form-row">
+            <input type="text" name="title" placeholder="عنوان (مثلاً تابلو موزیکال عاشقانه)" required>
+            <select name="media_type" required>
+                <option value="image">عکس</option>
+                <option value="video">ویدیو</option>
+            </select>
+            <input type="text" name="media_url" placeholder="لینک عکس یا ویدیو (مثلاً لینک آپارات)" required>
+            <button type="submit" class="btn-primary">افزودن</button>
+        </form>
+    </div>
+
+    <table class="admin-table">
+        <thead><tr><th>عنوان</th><th>نوع</th><th>لینک</th></tr></thead>
+        <tbody>
+            {% for item in items %}
+            <tr><td>{{ item.title }}</td><td>{{ item.media_type }}</td><td><a href="{{ item.media_url }}" target="_blank">مشاهده</a></td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

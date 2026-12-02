@@ -1,0 +1,459 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}سارای فیلم{% endblock %}</title>
+
+    <link rel="icon" type="image/png"
+          href="{{ url_for('static', filename='images/saray-film-favicon.png') }}">
+
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .support-float-btn {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 60px;
+            height: 60px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            box-shadow: 0 4px 15px rgba(225, 29, 72, 0.4);
+            cursor: grab;
+            z-index: 9999;
+            transition: transform 0.2s;
+            touch-action: none;
+            text-decoration: none;
+        }
+
+        .support-float-btn:active {
+            cursor: grabbing;
+        }
+
+        .support-float-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .nav-links a.active {
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        @media (max-width: 850px) {
+            .nav-inner {
+                display: flex;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 18px;
+                padding-top: 18px;
+                padding-bottom: 18px;
+            }
+
+            .logo {
+                justify-content: center;
+                margin-bottom: 3px;
+            }
+
+            .search-box {
+                width: 100%;
+                max-width: 100%;
+                margin: 0;
+            }
+
+            .search-box input {
+                width: 100%;
+                min-width: 0;
+                box-sizing: border-box;
+            }
+
+            .nav-links {
+                width: 100%;
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                align-items: center;
+                gap: 10px;
+            }
+
+            .nav-links a {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                padding: 10px 13px;
+                margin: 0;
+                font-size: 13px;
+                border-radius: 10px;
+                white-space: nowrap;
+            }
+
+            .main-content {
+                padding-top: 18px;
+                padding-bottom: 30px;
+            }
+
+            .container {
+                max-width: 100%;
+            }
+
+            .flash-container {
+                padding-left: 14px;
+                padding-right: 14px;
+            }
+
+            .footer {
+                padding: 28px 14px;
+                text-align: center;
+            }
+
+            .footer p {
+                line-height: 2;
+            }
+
+            .support-float-btn {
+                width: 52px;
+                height: 52px;
+                font-size: 21px;
+                bottom: 18px;
+                left: 16px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .nav-inner {
+                gap: 15px;
+                padding: 15px 12px;
+            }
+
+            .logo span {
+                font-size: 22px !important;
+            }
+
+            .logo i {
+                font-size: 22px !important;
+            }
+
+            .nav-links {
+                gap: 8px;
+            }
+
+            .nav-links a {
+                padding: 9px 11px;
+                font-size: 12px;
+            }
+
+            .main-content {
+                padding-top: 14px;
+            }
+
+            .footer {
+                font-size: 13px;
+            }
+        }
+    </style>
+
+    {% block head %}{% endblock %}
+</head>
+
+<body>
+
+<header class="navbar">
+    <div class="container nav-inner">
+
+        <a href="/" class="logo"
+           style="display:flex; align-items:center; text-decoration:none; gap:8px;">
+
+            <i class="fa-solid fa-film"
+               style="color:var(--primary); font-size:24px;"></i>
+
+            <span style="font-size:24px; font-weight:800; color:var(--text);">
+                سارای
+                <span style="color:var(--primary);">فیلم</span>
+            </span>
+        </a>
+
+        <form action="/" method="GET" class="search-box">
+            <input type="text" name="q"
+                   placeholder="جستجوی محصول..."
+                   value="{{ request.args.get('q', '') }}">
+
+            <button type="submit">
+                <i class="fa-solid fa-search"></i>
+            </button>
+        </form>
+
+        <nav class="nav-links">
+            <a href="/">صفحه اصلی</a>
+            <a href="/portfolio">نمونه کارها</a>
+            <a href="/blog">وبلاگ</a>
+            <a href="/faq">سوالات متداول</a>
+            <a href="/contact">تماس با ما</a>
+
+            {% if current_user.is_authenticated %}
+
+                {% if current_user.is_admin %}
+                    <a href="/admin"
+                       style="color:var(--primary); font-weight:bold;">
+                        <i class="fa-solid fa-gauge"></i>
+                        پنل مدیریت
+                    </a>
+                {% endif %}
+
+                <a href="/profile" style="color:var(--muted);">
+                    <i class="fa-solid fa-user"></i>
+                    {{ current_user.username }}
+                </a>
+
+                <a href="/logout" class="btn-outline">خروج</a>
+
+            {% else %}
+
+                <a href="/login">ورود</a>
+                <a href="/register" class="btn-primary">ثبت‌نام</a>
+
+            {% endif %}
+        </nav>
+
+    </div>
+</header>
+
+<div class="container flash-container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="flash-msg {{ category }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+</div>
+
+<main class="main-content">
+    {% block content %}{% endblock %}
+</main>
+
+<a href="/support"
+   class="support-float-btn"
+   id="draggableSupport"
+   title="پشتیبانی">
+    <i class="fa-solid fa-headset"></i>
+</a>
+
+<footer class="footer">
+    <div class="container">
+
+        <div style="margin-bottom:15px; display:flex; justify-content:center; gap:20px; font-size:20px; align-items:center;">
+
+            <a href="tel:09900242655"
+               style="color:var(--muted); text-decoration:none;">
+                <i class="fa-solid fa-phone"></i>
+            </a>
+
+            <a href="mailto:amerrzarqrjj@gmail.com"
+               style="color:var(--muted); text-decoration:none;">
+                <i class="fa-solid fa-envelope"></i>
+            </a>
+
+            <a href="https://rubika.ir/Nero_1405"
+               target="_blank"
+               rel="noopener noreferrer"
+               style="color:var(--muted); text-decoration:none;">
+                <i class="fa-solid fa-comment-dots"></i>
+            </a>
+        </div>
+
+        <p style="margin-bottom:10px;">
+            <a href="/about"
+               style="color:var(--muted); text-decoration:none; margin:0 10px;">
+                درباره ما
+            </a>
+            |
+            <a href="/contact"
+               style="color:var(--muted); text-decoration:none; margin:0 10px;">
+                تماس با ما
+            </a>
+            |
+            <a href="/blog"
+               style="color:var(--muted); text-decoration:none; margin:0 10px;">
+                وبلاگ
+            </a>
+        </p>
+
+        <p>© ۲۰۲۶ سارای فیلم | تمامی حقوق محفوظ است.</p>
+        <p>ساخته شده توسط PC Zone</p>
+
+    </div>
+</footer>
+
+<script>
+    // کنترل دسترسی کاربران مهمان
+
+    const userIsLoggedIn =
+        {{ 'true' if current_user.is_authenticated else 'false' }};
+
+    if (!userIsLoggedIn) {
+
+        function redirectGuestToLogin(event) {
+
+            const target = event.target.closest(
+                'a, button, input[type="submit"], input[type="button"], [role="button"], [onclick]'
+            );
+
+            if (!target) return;
+
+            const currentPath = window.location.pathname;
+
+            if (
+                currentPath === "/login" ||
+                currentPath === "/register"
+            ) return;
+
+            const href = target.getAttribute("href");
+
+            if (href) {
+                try {
+                    const linkUrl = new URL(href, window.location.origin);
+
+                    if (
+                        linkUrl.origin === window.location.origin &&
+                        (
+                            linkUrl.pathname === "/login" ||
+                            linkUrl.pathname === "/register"
+                        )
+                    ) return;
+
+                } catch (error) {}
+            }
+
+            const parentForm = target.closest("form");
+
+            if (parentForm) {
+                const formAction = new URL(
+                    parentForm.getAttribute("action") || window.location.href,
+                    window.location.origin
+                );
+
+                if (
+                    formAction.pathname === "/login" ||
+                    formAction.pathname === "/register"
+                ) return;
+            }
+
+            event.preventDefault();
+            event.stopPropagation();
+            event.stopImmediatePropagation();
+
+            const nextPage =
+                window.location.pathname +
+                window.location.search;
+
+            window.location.href =
+                "/login?next=" + encodeURIComponent(nextPage);
+        }
+
+        document.addEventListener(
+            "click",
+            redirectGuestToLogin,
+            true
+        );
+
+        document.addEventListener(
+            "submit",
+            function(event) {
+
+                const form = event.target;
+
+                const action = new URL(
+                    form.getAttribute("action") || window.location.href,
+                    window.location.origin
+                );
+
+                if (
+                    action.pathname === "/login" ||
+                    action.pathname === "/register"
+                ) return;
+
+                event.preventDefault();
+                event.stopPropagation();
+                event.stopImmediatePropagation();
+
+                const nextPage =
+                    window.location.pathname +
+                    window.location.search;
+
+                window.location.href =
+                    "/login?next=" + encodeURIComponent(nextPage);
+            },
+            true
+        );
+    }
+
+    // جابه‌جایی دکمه پشتیبانی
+
+    const btn = document.getElementById("draggableSupport");
+
+    if (btn) {
+
+        let isDragging = false;
+        let offsetX = 0;
+        let offsetY = 0;
+
+        btn.addEventListener("mousedown", function(e) {
+
+            isDragging = false;
+
+            offsetX =
+                e.clientX - btn.getBoundingClientRect().left;
+
+            offsetY =
+                e.clientY - btn.getBoundingClientRect().top;
+
+            document.addEventListener("mousemove", onMouseMove);
+            document.addEventListener("mouseup", onMouseUp);
+        });
+
+        function onMouseMove(e) {
+
+            isDragging = true;
+
+            btn.style.left = (e.clientX - offsetX) + "px";
+            btn.style.top = (e.clientY - offsetY) + "px";
+            btn.style.bottom = "auto";
+        }
+
+        function onMouseUp() {
+
+            document.removeEventListener("mousemove", onMouseMove);
+            document.removeEventListener("mouseup", onMouseUp);
+
+            if (isDragging) {
+                btn.addEventListener("click", function(evt) {
+                    evt.preventDefault();
+                }, { once: true });
+            }
+        }
+    }
+</script>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+{% block scripts %}{% endblock %}
+
+</body>
+</html>

@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %}مدیریت سفارشات | سارای فیلم{% endblock %}
+
+{% block content %}
+<div class="container admin-page">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+        <h1><i class="fa-solid fa-shopping-bag"></i> مدیریت سفارشات</h1>
+        <a href="/admin" class="btn-outline">بازگشت به داشبورد</a>
+    </div>
+
+    <table class="admin-table">
+        <thead>
+            <tr>
+                <th>شناسه</th>
+                <th>کاربر</th>
+                <th>مبلغ کل</th>
+                <th>وضعیت فعلی</th>
+                <th>تغییر وضعیت</th>
+                <th>تاریخ</th>
+                <th>عملیات</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for order in orders %}
+            <tr>
+                <td>#{{ order.id }}</td>
+                <td>{{ order.user.username }}</td>
+                <td>{{ "{:,}".format(order.total) }} تومان</td>
+                <td>
+                    <span class="status-badge status-{{ order.status }}">
+                        {% if order.status == 'pending' %}در حال پردازش
+                        {% elif order.status == 'shipped' %}ارسال شده
+                        {% elif order.status == 'delivered' %}تحویل داده شده
+                        {% elif order.status == 'cancelled' %}لغو شده
+                        {% else %}{{ order.status }}{% endif %}
+                    </span>
+                </td>
+                <td>
+                    <form method="POST" action="/admin/orders/{{ order.id }}/status" style="display:flex; gap:5px;">
+                        <select name="status" style="padding: 5px; border-radius: 5px; border: 1px solid var(--border); font-family: inherit; background: var(--card-2); color: var(--text);">
+                            <option value="pending" {% if order.status == 'pending' %}selected{% endif %}>در حال پردازش</option>
+                            <option value="shipped" {% if order.status == 'shipped' %}selected{% endif %}>ارسال شده</option>
+                            <option value="delivered" {% if order.status == 'delivered' %}selected{% endif %}>تحویل داده شده</option>
+                            <option value="cancelled" {% if order.status == 'cancelled' %}selected{% endif %}>لغو شده</option>
+                        </select>
+                        <button type="submit" class="btn-primary" style="padding: 5px 10px; font-size: 12px; border-radius: 5px;">ثبت</button>
+                    </form>
+                </td>
+                <td>{{ order.created_at.strftime('%Y/%m/%d') }}</td>
+                <td>
+                    <a href="/admin/orders/{{ order.id }}" class="btn-primary" style="padding: 5px 10px; font-size: 12px; border-radius: 5px; text-decoration: none;">مشاهده جزئیات</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

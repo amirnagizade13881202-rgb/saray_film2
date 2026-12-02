@@ -1,0 +1,82 @@
+
+{% extends "base.html" %}
+
+{% block title %}پنل ادمین | سارای فیلم{% endblock %}
+
+{% block content %}
+<div class="container admin-page">
+
+    <h1>
+        <i class="fa-solid fa-gauge"></i>
+        پنل مدیریت سارای فیلم
+    </h1>
+
+    <div class="admin-links">
+
+        <a href="/admin/products" class="btn-primary">
+            مدیریت محصولات
+        </a>
+
+        <a href="/admin/orders" class="btn-outline">
+            مدیریت سفارشات
+        </a>
+
+        <a href="/admin/messages" class="btn-outline">
+            پیام‌های تماس
+        </a>
+
+        <a href="/admin/discounts" class="btn-primary" style="background:#10b981;">
+            مدیریت کد تخفیف
+        </a>
+
+        <a href="/admin/portfolio" class="btn-primary" style="background:#3b82f6;">
+            مدیریت نمونه کارها
+        </a>
+
+        <a href="/admin/blog" class="btn-primary" style="background:#9333ea;">
+            <i class="fa-solid fa-pen-nib"></i>
+            مدیریت وبلاگ
+        </a>
+
+        <a href="/" class="btn-outline">
+            مشاهده سایت
+        </a>
+
+    </div>
+
+    <div class="admin-stats">
+
+        <div class="stat-card">
+            <i class="fa-solid fa-box"></i>
+            <h3>{{ products_count }}</h3>
+            <p>محصولات</p>
+        </div>
+
+        <div class="stat-card">
+            <i class="fa-solid fa-shopping-bag"></i>
+            <h3>{{ orders_count }}</h3>
+            <p>سفارشات</p>
+        </div>
+
+        <div class="stat-card">
+            <i class="fa-solid fa-users"></i>
+            <h3>{{ users_count }}</h3>
+            <p>کاربران</p>
+        </div>
+
+        <div class="stat-card">
+            <i class="fa-solid fa-envelope"></i>
+            <h3>{{ messages_count }}</h3>
+            <p>پیام‌های تماس</p>
+        </div>
+
+        <div class="stat-card">
+            <i class="fa-solid fa-newspaper"></i>
+            <h3>{{ blog_count }}</h3>
+            <p>مقاله‌های وبلاگ</p>
+        </div>
+
+    </div>
+
+</div>
+{% endblock %}

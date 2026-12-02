@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}نمونه کارها | سارای فیلم{% endblock %}
+{% block content %}
+<div class="container" style="padding: 40px 20px;">
+    <h1 style="color: var(--primary); margin-bottom: 30px; text-align: center;">نمونه کارهای ما</h1>
+    
+    <div class="product-grid">
+        {% for item in items %}
+            <div class="product-card" style="padding: 10px; text-align: center;">
+                <h4 style="margin-bottom: 10px; color: var(--text);">{{ item.title }}</h4>
+                {% if item.media_type == 'image' %}
+                    <img src="{{ item.media_url }}" alt="{{ item.title }}" style="width: 100%; border-radius: 10px;">
+                {% elif item.media_type == 'video' %}
+                    <a href="{{ item.media_url }}" target="_blank" class="btn-primary" style="display: block; padding: 10px; margin-top: 10px;">مشاهده ویدیو</a>
+                {% endif %}
+            </div>
+        {% else %}
+            <div class="empty">هنوز نمونه کاری اضافه نشده است.</div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}تسویه حساب | سارای فیلم{% endblock %}
+
+{% block content %}
+<div class="container checkout-page">
+    <h1><i class="fa-solid fa-credit-card"></i> تکمیل سفارش</h1>
+    
+    <div class="checkout-box">
+        <form method="POST" enctype="multipart/form-data">
+            <h3>اطلاعات ارسال</h3>
+            
+            <div class="form-group">
+                <label>نام و نام خانوادگی گیرنده</label>
+                <input type="text" name="name" value="{{ current_user.username }}" required placeholder="نام گیرنده را وارد کنید">
+            </div>
+
+            <div class="form-group">
+                <label>شماره تماس (۱۱ رقم)</label>
+                <input type="text" name="phone" value="{{ current_user.phone or '' }}" required maxlength="11" pattern="09\d{9}" placeholder="مثلاً 09123456789" title="شماره تماس باید ۱۱ رقم و با 09 شروع شود">
+            </div>
+
+            <div class="form-group">
+                <label>آدرس کامل پستی</label>
+                <textarea name="address" required rows="4" placeholder="استان، شهر، خیابان، کوچه، پلاک و واحد">{{ current_user.address or '' }}</textarea>
+            </div>
+
+            <!-- بخش آپلود فایل سفارشی (فقط اگه محصول شخصی‌سازی‌شده داشتیم) -->
+            <div class="custom-file-section" style="margin: 30px 0; padding: 20px; background: var(--card-2); border-radius: 15px; border: 1px dashed var(--primary);">
+                <h4 style="color: var(--primary); margin-bottom: 10px;">📁 آپلود فایل سفارشی</h4>
+                <p style="color: var(--muted); font-size: 13px; margin-bottom: 15px;">اگر محصولی خریداری کرده‌اید که نیاز به عکس یا فایل صوتی دارد، لطفاً فایل خود را اینجا بارگذاری کنید. (حداکثر ۱۶ مگابایت)</p>
+                <input type="file" name="custom_file" accept="image/*,audio/*" style="width: 100%; padding: 10px; background: var(--card); color: var(--text); border-radius: 10px; border: 1px solid var(--border);">
+            </div>
+
+            <!-- خلاصه سفارش -->
+            <div class="order-summary">
+                <h4>خلاصه سفارش</h4>
+                <div id="checkoutSummary">
+                    <!-- با جاوااسکریپت لود میشه -->
+                    <p style="text-align: center; color: var(--muted);">در حال محاسبه...</p>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-primary big">ثبت نهایی سفارش و پرداخت</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

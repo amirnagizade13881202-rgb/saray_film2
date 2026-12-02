@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}پنل کاربری | سارای فیلم{% endblock %}
+
+{% block content %}
+<div class="container profile-page">
+    <div class="profile-header">
+        <h1><i class="fa-solid fa-user-circle"></i> پنل کاربری {{ current_user.username }}</h1>
+        <a href="/logout" class="btn-outline">خروج از حساب</a>
+    </div>
+
+    <div class="profile-grid">
+        <!-- ستون فرم اطلاعات -->
+        <div class="profile-box">
+            <h3>اطلاعات شخصی</h3>
+            <form method="POST">
+                <div class="form-group">
+                    <label>شماره تماس (۱۱ رقم)</label>
+                    <input type="text" name="phone" value="{{ current_user.phone or '' }}" maxlength="11" required>
+                </div>
+                <div class="form-group">
+                    <label>آدرس کامل</label>
+                    <textarea name="address" rows="4" required>{{ current_user.address or '' }}</textarea>
+                </div>
+                <button type="submit" class="btn-primary">ذخیره تغییرات</button>
+            </form>
+        </div>
+
+        <!-- ستون سفارشات -->
+        <div class="profile-box">
+            <h3>سفارشات من</h3>
+            {% if orders %}
+                <div class="order-list">
+                    {% for order in orders %}
+                        <div class="order-card">
+                            <div class="order-card-header">
+                                <span>سفارش #{{ order.id }}</span>
+                                <span class="status-badge status-{{ order.status }}">
+                                    {% if order.status == 'pending' %}در حال پردازش
+                                    {% elif order.status == 'paid' %}پرداخت شده
+                                    {% elif order.status == 'shipped' %}ارسال شده
+                                    {% elif order.status == 'delivered' %}تحویل داده شده
+                                    {% else %}{{ order.status }}{% endif %}
+                                </span>
+                            </div>
+                            <div class="order-card-body">
+                                <p>تاریخ: {{ order.created_at.strftime('%Y/%m/%d') }}</p>
+                                <p>مبلغ کل: <strong>{{ "{:,}".format(order.total) }} تومان</strong></p>
+                                <p>تعداد اقلام: {{ order.items|length }} عدد</p>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="empty">شما هنوز سفارشی ثبت نکرده‌اید.</div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %}جزئیات سفارش #{{ order.id }} | سارای فیلم{% endblock %}
+
+{% block content %}
+<div class="container admin-page">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+        <h1><i class="fa-solid fa-receipt"></i> جزئیات سفارش #{{ order.id }}</h1>
+        <a href="/admin/orders" class="btn-outline">بازگشت به لیست سفارشات</a>
+    </div>
+
+    <div class="profile-grid">
+        <!-- اطلاعات مشتری -->
+        <div class="profile-box">
+            <h3>اطلاعات مشتری</h3>
+            <p style="margin-bottom: 10px;"><strong>نام کاربری:</strong> {{ order.user.username }}</p>
+            <p style="margin-bottom: 10px;"><strong>شماره تماس:</strong> {{ order.phone }}</p>
+            <p style="margin-bottom: 10px;"><strong>آدرس:</strong> {{ order.address }}</p>
+            <p style="margin-bottom: 10px;"><strong>تاریخ ثبت:</strong> {{ order.created_at.strftime('%Y/%m/%d - %H:%M') }}</p>
+            <p style="margin-bottom: 10px;"><strong>وضعیت:</strong> <span class="status-badge status-{{ order.status }}">{{ order.status }}</span></p>
+        </div>
+
+        <!-- لیست محصولات سفارش -->
+        <div class="profile-box">
+            <h3>محصولات سفارش</h3>
+            <table class="admin-table" style="margin-top: 10px;">
+                <thead>
+                    <tr>
+                        <th>محصول</th>
+                        <th>تعداد</th>
+                        <th>قیمت واحد</th>
+                        <th>فایل سفارشی</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in order.items %}
+                    <tr>
+                        <td>{{ item.product.name }}</td>
+                        <td>{{ item.quantity }}</td>
+                        <td>{{ "{:,}".format(item.price) }} تومان</td>
+                        <td>
+                            {% if item.custom_file %}
+                                <!-- لینک دانلود با استفاده از نام فایل -->
+                                <a href="/download/{{ item.custom_file.split('/')[-1] }}" class="btn-primary" style="padding: 5px 10px; font-size: 12px;">دانلود فایل</a>
+                            {% else %}
+                                -
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            <div style="margin-top: 20px; text-align: left; font-size: 18px; color: var(--primary);">
+                <strong>مبلغ کل: {{ "{:,}".format(order.total) }} تومان</strong>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

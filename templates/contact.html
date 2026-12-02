@@ -1,0 +1,312 @@
+
+{% extends "base.html" %}
+
+{% block title %}تماس با ما | سارای فیلم{% endblock %}
+
+{% block head %}
+<style>
+    .contact-page {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 45px 20px;
+    }
+
+    .contact-title {
+        text-align: center;
+        color: var(--primary);
+        margin-bottom: 12px;
+        font-size: 30px;
+    }
+
+    .contact-description {
+        text-align: center;
+        color: var(--muted);
+        margin-bottom: 35px;
+        line-height: 2;
+    }
+
+    .contact-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px;
+        align-items: start;
+    }
+
+    .contact-card {
+        min-width: 0;
+        padding: 25px;
+        border-radius: 16px;
+        box-sizing: border-box;
+    }
+
+    .contact-card h3 {
+        margin-bottom: 24px;
+        font-size: 20px;
+    }
+
+    .contact-info-item {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        padding: 14px 12px;
+        margin-bottom: 12px;
+        border-radius: 12px;
+        background: rgba(128, 128, 128, 0.07);
+        line-height: 1.8;
+        overflow-wrap: anywhere;
+    }
+
+    .contact-info-item i {
+        color: var(--primary);
+        font-size: 20px;
+        width: 25px;
+        min-width: 25px;
+        text-align: center;
+    }
+
+    .contact-form .form-group {
+        margin-bottom: 20px;
+    }
+
+    .contact-form label {
+        display: block;
+        margin-bottom: 9px;
+        font-weight: 600;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+        padding: 13px 14px;
+        border-radius: 10px;
+        font-family: inherit;
+        font-size: 14px;
+    }
+
+    .contact-form textarea {
+        resize: vertical;
+        min-height: 120px;
+    }
+
+    .contact-form button {
+        width: 100%;
+        min-height: 48px;
+        font-family: inherit;
+        font-size: 15px;
+        cursor: pointer;
+    }
+
+    .contact-error {
+        color: #ef4444;
+        display: none;
+        margin-top: 8px;
+        line-height: 1.8;
+    }
+
+    @media (max-width: 700px) {
+        .contact-page {
+            padding: 25px 14px;
+        }
+
+        .contact-title {
+            font-size: 25px;
+        }
+
+        .contact-description {
+            margin-bottom: 22px;
+            font-size: 14px;
+        }
+
+        .contact-grid {
+            grid-template-columns: minmax(0, 1fr);
+            gap: 18px;
+        }
+
+        .contact-card {
+            width: 100%;
+            padding: 20px 16px;
+        }
+
+        .contact-card h3 {
+            font-size: 18px;
+            margin-bottom: 18px;
+        }
+
+        .contact-info-item {
+            padding: 12px 10px;
+            font-size: 14px;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            font-size: 16px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="container contact-page">
+
+    <h1 class="contact-title">تماس با ما</h1>
+
+    <p class="contact-description">
+        برای ارتباط با سارای فیلم، استفاده از راه‌های زیر امکان‌پذیر است.
+    </p>
+
+    <div class="contact-grid">
+
+        <!-- اطلاعات تماس -->
+        <div class="profile-box contact-card">
+
+            <h3>
+                <i class="fa-solid fa-address-book"
+                   style="color: var(--primary);"></i>
+                راه‌های ارتباطی
+            </h3>
+
+            <div class="contact-info-item">
+                <i class="fa-solid fa-phone"></i>
+                <span>09900242655</span>
+            </div>
+
+            <div class="contact-info-item">
+                <i class="fa-solid fa-envelope"></i>
+                <span dir="ltr">amerrzarqrjj@gmail.com</span>
+            </div>
+
+            <div class="contact-info-item">
+                <i class="fa-brands fa-instagram"></i>
+                <span dir="ltr">@Nero_1405</span>
+            </div>
+
+        </div>
+
+        <!-- فرم تماس -->
+        <div class="profile-box contact-card">
+
+            <h3>
+                <i class="fa-solid fa-paper-plane"
+                   style="color: var(--primary);"></i>
+                ارسال پیام
+            </h3>
+
+            <form method="POST" id="contactForm" class="contact-form">
+
+                <div class="form-group">
+                    <label for="contactName">نام شما</label>
+
+                    <input
+                        type="text"
+                        id="contactName"
+                        name="name"
+                        required
+                        minlength="3"
+                        maxlength="100"
+                        placeholder="نام خود را وارد کنید"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="contactInput">
+                        ایمیل یا شماره تماس
+                    </label>
+
+                    <input
+                        type="text"
+                        name="contact"
+                        id="contactInput"
+                        required
+                        maxlength="150"
+                        placeholder="مثلاً: 09123456789 یا email@gmail.com"
+                    >
+
+                    <small id="contactError" class="contact-error">
+                        لطفاً شماره تماس ۱۱ رقمی یا ایمیل معتبر وارد کنید.
+                    </small>
+                </div>
+
+                <div class="form-group">
+                    <label for="contactMessage">پیام شما</label>
+
+                    <textarea
+                        name="message"
+                        id="contactMessage"
+                        rows="5"
+                        required
+                        minlength="10"
+                        maxlength="3000"
+                        placeholder="متن پیام خود را بنویسید..."
+                    ></textarea>
+                </div>
+
+                <button type="submit" class="btn-primary">
+                    <i class="fa-solid fa-paper-plane"></i>
+                    ارسال پیام
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const contactForm = document.getElementById("contactForm");
+    const contactInput = document.getElementById("contactInput");
+    const contactError = document.getElementById("contactError");
+
+    if (!contactForm || !contactInput || !contactError) {
+        return;
+    }
+
+    function validateContact() {
+
+        const value = contactInput.value.trim();
+
+        const phoneRegex = /^09\d{9}$/;
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        const valid =
+            phoneRegex.test(value) ||
+            emailRegex.test(value);
+
+        if (value.length > 0 && !valid) {
+
+            contactError.style.display = "block";
+
+            contactInput.setCustomValidity(
+                "فرمت شماره یا ایمیل اشتباه است"
+            );
+
+            return false;
+        }
+
+        contactError.style.display = "none";
+        contactInput.setCustomValidity("");
+
+        return true;
+    }
+
+    contactInput.addEventListener("input", validateContact);
+
+    contactForm.addEventListener("submit", function (event) {
+
+        if (!validateContact()) {
+            event.preventDefault();
+            contactInput.reportValidity();
+        }
+
+    });
+
+});
+</script>
+
+{% endblock %}

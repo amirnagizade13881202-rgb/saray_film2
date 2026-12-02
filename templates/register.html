@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block title %}ثبت‌نام | سارای فیلم{% endblock %}
+
+{% block content %}
+<div class="container auth-container">
+    <div class="auth-box">
+        <h2>ساخت حساب جدید</h2>
+        <form method="POST" id="registerForm">
+            <div class="form-group">
+                <label>نام کاربری</label>
+                <input type="text" name="username" required>
+            </div>
+            <div class="form-group">
+                <label>ایمیل</label>
+                <input type="email" name="email" required>
+            </div>
+            <div class="form-group">
+                <label>رمز عبور (حداقل ۸ کاراکتر، شامل حروف بزرگ و کوچک انگلیسی)</label>
+                <input type="password" name="password" id="password" required minlength="8" oninput="validatePassword()">
+                <small id="passwordHelp" style="display: block; margin-top: 5px; font-size: 12px; color: var(--muted);">
+                    مثال: Password123
+                </small>
+            </div>
+            <div class="form-group">
+                <label>تکرار رمز عبور</label>
+                <input type="password" name="confirm_password" id="confirm_password" required oninput="validatePassword()">
+                <small id="confirmHelp" style="display: block; margin-top: 5px; font-size: 12px; color: #ef4444; visibility: hidden;">
+                    رمز عبور با تکرار آن مطابقت ندارد!
+                </small>
+            </div>
+            <button type="submit" class="btn-primary big" id="submitBtn">ثبت‌نام</button>
+        </form>
+        <p class="auth-link">حساب دارید؟ <a href="/login">وارد شوید</a></p>
+    </div>
+</div>
+
+<script>
+    function validatePassword() {
+        var password = document.getElementById('password').value;
+        var confirm = document.getElementById('confirm_password').value;
+        var confirmHelp = document.getElementById('confirmHelp');
+        var submitBtn = document.getElementById('submitBtn');
+        
+        var hasUpper = /[A-Z]/.test(password);
+        var hasLower = /[a-z]/.test(password);
+        
+        if (password.length >= 8 && hasUpper && hasLower) {
+            document.getElementById('password').setCustomValidity("");
+        } else {
+            document.getElementById('password').setCustomValidity("رمز عبور باید حداقل ۸ کاراکتر و شامل حروف بزرگ و کوچک انگلیسی باشد.");
+        }
+
+        if (password === confirm && password !== "") {
+            confirmHelp.style.visibility = "hidden";
+            document.getElementById('confirm_password').setCustomValidity("");
+            if (document.getElementById('password').checkValidity()) {
+                submitBtn.disabled = false;
+            }
+        } else {
+            confirmHelp.style.visibility = "visible";
+            document.getElementById('confirm_password').setCustomValidity("رمز عبور با تکرار آن مطابقت ندارد.");
+            submitBtn.disabled = true;
+        }
+    }
+</script>
+{% endblock %}

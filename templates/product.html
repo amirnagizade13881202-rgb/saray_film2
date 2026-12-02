@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+
+{% block title %}{{ product.name }} | سارای فیلم{% endblock %}
+
+{% block content %}
+<div class="container product-page">
+    <div class="breadcrumb">
+        <a href="/">صفحه اصلی</a> / <a href="/?category={{ product.category.slug }}">{{ product.category.name }}</a> / {{ product.name }}
+    </div>
+    
+    <div class="product-detail">
+        <div class="detail-img">
+            <img src="{{ product.image if product.image else 'https://via.placeholder.com/400' }}" alt="{{ product.name }}">
+        </div>
+        
+        <div class="detail-info">
+            <h1>{{ product.name }}</h1>
+            <p class="cat-tag">{{ product.category.name }}</p>
+            
+            <div class="price-box">
+                {% if product.old_price %}
+                    <span class="old-price">{{ "{:,}".format(product.old_price) }} تومان</span>
+                {% endif %}
+                <span class="big-price">{{ "{:,}".format(product.price) }} <small>تومان</small></span>
+            </div>
+            
+            <!-- کد محصول -->
+            <div style="background: var(--card-2); padding: 20px; border-radius: 12px; margin-bottom: 25px; text-align: center; border: 2px dashed var(--primary);">
+                <p style="color: var(--muted); font-size: 14px; margin-bottom: 8px;">کد این محصول را برای ثبت سفارش به ما بدهید:</p>
+                <strong style="color: var(--primary); font-size: 32px; letter-spacing: 3px;">SF-{{ product.id }}</strong>
+            </div>
+
+            <p class="desc">{{ product.description or 'توضیحات این محصول به زودی اضافه می‌شود.' }}</p>
+            
+            <!-- بخش راه‌های ارتباطی برای خرید -->
+            <div class="contact-to-buy" style="background: var(--card); border: 1px solid var(--border); padding: 20px; border-radius: 15px; margin-top: 20px;">
+                <h4 style="margin-bottom: 15px; color: var(--text);">برای خرید این محصول با ما در ارتباط باشید:</h4>
+                <div style="display: flex; flex-direction: column; gap: 10px;">
+                    <a href="https://rubika.ir/Nero_1405" target="_blank" class="btn-primary" style="text-align: center; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 10px;">
+                        <i class="fa-solid fa-comment-dots"></i> ثبت سفارش در روبیکا
+                    </a>
+                    <a href="tel:09900242655" class="btn-outline" style="text-align: center; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 10px;">
+                        <i class="fa-solid fa-phone"></i> تماس تلفنی
+                    </a>
+                    <a href="mailto:amerrzarqrjj@gmail.com" class="btn-outline" style="text-align: center; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 10px;">
+                        <i class="fa-solid fa-envelope"></i> ارسال ایمیل
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- بخش مشخصات فنی -->
+    <div class="specs-section">
+        <h2>مشخصات فنی</h2>
+        <table class="specs-table">
+            {% if product.dimensions %}<tr><td>ابعاد</td><td>{{ product.dimensions }}</td></tr>{% endif %}
+            {% if product.material %}<tr><td>جنس</td><td>{{ product.material }}</td></tr>{% endif %}
+            {% if product.preparation_time %}<tr><td>زمان آماده‌سازی</td><td>{{ product.preparation_time }}</td></tr>{% endif %}
+            {% if product.warranty %}<tr><td>گارانتی</td><td>{{ product.warranty }}</td></tr>{% endif %}
+        </table>
+    </div>
+
+    <!-- بخش نظرات کاربران -->
+    <div class="reviews-section">
+        <h2>نظرات کاربران</h2>
+        
+        <div class="review-form-box">
+            {% if current_user.is_authenticated %}
+                <h4>نظر خود را ثبت کنید</h4>
+                <form method="POST" action="/product/{{ product.id }}/review">
+                    <div class="form-group">
+                        <label>امتیاز شما (۱ تا ۵)</label>
+                        <select name="rating" required>
+                            <option value="5">5 - عالی</option>
+                            <option value="4">4 - خوب</option>
+                            <option value="3">3 - متوسط</option>
+                            <option value="2">2 - ضعیف</option>
+                            <option value="1">1 - خیلی بد</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>متن نظر</label>
+                        <textarea name="comment" rows="3" required placeholder="تجربه خود از این محصول را بنویسید..."></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary">ثبت نظر</button>
+                </form>
+            {% else %}
+                <div class="login-to-review">
+                    <p>برای ثبت نظر ابتدا <a href="/login">وارد شوید</a>.</p>
+                </div>
+            {% endif %}
+        </div>
+
+        <div class="reviews-list">
+            {% if reviews %}
+                {% for review in reviews %}
+                    <div class="review-card">
+                        <div class="review-header">
+                            <span class="reviewer-name"><i class="fa-solid fa-user-circle"></i> {{ review.author.username }}</span>
+                            <span class="review-date">{{ review.created_at.strftime('%Y/%m/%d') }}</span>
+                        </div>
+                        <div class="review-rating">
+                            {% for i in range(5) %}
+                                {% if i < review.rating %}
+                                    <i class="fa-solid fa-star" style="color: #fbbf24;"></i>
+                                {% else %}
+                                    <i class="fa-regular fa-star" style="color: #fbbf24;"></i>
+                                {% endif %}
+                            {% endfor %}
+                        </div>
+                        <p class="review-text">{{ review.comment }}</p>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <p class="empty" style="padding: 20px;">هنوز نظری برای این محصول ثبت نشده است.</p>
+            {% endif %}
+        </div>
+    </div>
+
+</div>
+{% endblock %}

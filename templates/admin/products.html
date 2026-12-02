@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+
+{% block title %}مدیریت محصولات | سارای فیلم{% endblock %}
+
+{% block content %}
+<div class="container admin-page">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+        <h1><i class="fa-solid fa-box"></i> مدیریت محصولات</h1>
+        <a href="/admin" class="btn-outline">بازگشت به داشبورد</a>
+    </div>
+
+    <!-- فرم افزودن محصول -->
+    <div class="admin-form-box">
+        <h3>افزودن محصول جدید</h3>
+        <form method="POST" action="/admin/products/add" enctype="multipart/form-data" class="form-row">
+            <input type="text" name="name" placeholder="نام محصول" required>
+            
+            <select name="category_id" id="categorySelect" required>
+                <option value="">دسته‌بندی اصلی...</option>
+                {% for cat in categories %}
+                    <option value="{{ cat.id }}">{{ cat.name }}</option>
+                {% endfor %}
+            </select>
+
+            <select name="subcategory_id" id="subcategorySelect">
+                <option value="">زیردسته (اختیاری)...</option>
+                <!-- با جاوااسکریپت پر میشه -->
+            </select>
+
+            <input type="number" name="price" placeholder="قیمت (تومان)" required>
+            <input type="number" name="old_price" placeholder="قیمت قبلی (اختیاری)">
+            <input type="file" name="image_file" accept="image/*">
+            <input type="text" name="image_url" placeholder="یا لینک عکس">
+            <textarea name="description" placeholder="توضیحات" style="width: 100%; padding: 10px; border-radius: 10px; border: 1px solid var(--border); background: var(--card-2); color: var(--text); font-family: inherit;"></textarea>
+            
+            <input type="text" name="dimensions" placeholder="ابعاد (مثلاً 30x30 سانتی‌متر)">
+            <input type="text" name="material" placeholder="جنس (مثلاً چوب و شیشه)">
+            <input type="text" name="preparation_time" placeholder="زمان آماده‌سازی (مثلاً 3 روز کاری)">
+            <input type="text" name="warranty" placeholder="گارانتی (مثلاً 6 ماه)">
+
+            <div style="width: 100%; display: flex; align-items: center; gap: 10px; padding: 10px; background: var(--card-2); border-radius: 10px; border: 1px solid var(--border);">
+                <input type="checkbox" name="is_customizable" id="is_customizable" value="1" style="width: 20px; height: 20px; accent-color: var(--primary);">
+                <label for="is_customizable" style="color: var(--text); cursor: pointer;">این محصول نیاز به فایل سفارشی (عکس/آهنگ) از طرف مشتری دارد.</label>
+            </div>
+
+            <button type="submit" class="btn-primary">افزودن محصول</button>
+        </form>
+    </div>
+
+    <!-- لیست محصولات -->
+    <table class="admin-table">
+        <thead>
+            <tr>
+                <th>شناسه</th>
+                <th>عکس</th>
+                <th>نام</th>
+                <th>دسته‌بندی</th>
+                <th>قیمت</th>
+                <th>عملیات</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for p in products %}
+            <tr>
+                <td>SF-{{ p.id }}</td>
+                <td>
+                    {% if p.image %}
+                        <img src="{{ p.image }}" style="width: 40px; height: 40px; object-fit: cover; border-radius: 5px;">
+                    {% else %}
+                        -
+                    {% endif %}
+                </td>
+                <td>{{ p.name }}</td>
+                <td>{{ p.category.name }} {% if p.subcategory %} > {{ p.subcategory.name }}{% endif %}</td>
+                <td>{{ "{:,}".format(p.price) }}</td>
+                <td>
+                    <form method="POST" action="/admin/products/delete/{{ p.id }}" style="display:inline;">
+                        <button type="submit" class="remove-btn" style="padding: 5px 10px; font-size: 12px;" onclick="return confirm('مطمئنی می‌خوای حذف کنی؟')">حذف</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<script>
+    // دیتای زیردسته‌ها از پایتون به جاوااسکریپت
+    const subcategoriesData = {
+        {% for cat in categories %}
+            "{{ cat.id }}": [{% for sub in cat.subcategories %}{"id": {{ sub.id }}, "name": "{{ sub.name }}"},{% endfor %}],
+        {% endfor %}
+    };
+
+    const categorySelect = document.getElementById('categorySelect');
+    const subcategorySelect = document.getElementById('subcategorySelect');
+
+    categorySelect.addEventListener('change', function() {
+        const catId = this.value;
+        subcategorySelect.innerHTML = '<option value="">زیردسته (اختیاری)...</option>';
+        
+        if (catId && subcategoriesData[catId]) {
+            subcategoriesData[catId].forEach(sub => {
+                const option = document.createElement('option');
+                option.value = sub.id;
+                option.textContent = sub.name;
+                subcategorySelect.appendChild(option);
+            });
+        }
+    });
+</script>
+{% endblock %}

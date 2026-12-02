@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}مدیریت نمونه کارها | سارای فیلم{% endblock %}
+
+{% block content %}
+<div class="container admin-page">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+        <h1><i class="fa-solid fa-images"></i> مدیریت نمونه کارها</h1>
+        <a href="/admin" class="btn-outline">بازگشت به داشبورد</a>
+    </div>
+
+    <div class="admin-form-box">
+        <h3>افزودن نمونه کار جدید</h3>
+        <form method="POST" action="/admin/portfolio/add" enctype="multipart/form-data" class="form-row">
+            <input type="text" name="title" placeholder="عنوان عکس" required>
+            <textarea name="description" placeholder="توضیحات" style="width: 100%; padding: 10px; border-radius: 10px; border: 1px solid var(--border); background: var(--card-2); color: var(--text); font-family: inherit; min-height: 60px;"></textarea>
+            <input type="file" name="image" accept="image/*" required>
+            <button type="submit" class="btn-primary">افزودن</button>
+        </form>
+    </div>
+
+    <table class="admin-table">
+        <thead>
+            <tr>
+                <th>عکس</th>
+                <th>عنوان</th>
+                <th>توضیحات</th>
+                <th>تعداد نظرات</th>
+                <th>عملیات</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in items %}
+            <tr>
+                <td>
+                    {% if item.image %}
+                        <img src="{{ item.image }}" style="width: 50px; height: 50px; object-fit: cover; border-radius: 5px;">
+                    {% else %}
+                        -
+                    {% endif %}
+                </td>
+                <td>{{ item.title }}</td>
+                <td>{{ item.description[:50] }}...</td>
+                <td>{{ item.comments|length }}</td>
+                <td>
+                    <form method="POST" action="/admin/portfolio/delete/{{ item.id }}" style="display:inline;">
+                        <button type="submit" class="remove-btn" style="padding: 5px 10px; font-size: 12px;" onclick="return confirm('حذف شود؟')">حذف</button>
+                    </form>
+                </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="5" style="text-align:center;">هیچ نمونه کاری وجود ندارد.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

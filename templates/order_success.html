@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}سفارش موفق | سارای فیلم{% endblock %}
+
+{% block content %}
+<div class="container" style="text-align: center; padding: 100px 20px;">
+    <div style="background: var(--card); padding: 50px; border-radius: 20px; border: 1px solid var(--border); max-width: 600px; margin: 0 auto;">
+        <i class="fa-solid fa-circle-check" style="font-size: 80px; color: #10b981; margin-bottom: 20px;"></i>
+        <h1 style="font-size: 28px; margin-bottom: 15px;">سفارش شما با موفقیت ثبت شد! 🎉</h1>
+        <p style="color: var(--muted); line-height: 1.8; margin-bottom: 30px;">
+            از خرید شما از <strong>سارای فیلم</strong> صمیمانه سپاسگزاریم.<br>
+            کارشناسان ما به زودی برای هماهنگی ارسال با شما تماس خواهند گرفت.
+        </p>
+        <a href="/" class="btn-primary big">بازگشت به فروشگاه</a>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}ورود به حساب | سارای فیلم{% endblock %}
+
+{% block content %}
+<div class="container auth-container">
+    <div class="auth-box">
+        <h2>ورود به سارای فیلم</h2>
+        <form method="POST">
+            <div class="form-group">
+                <label>نام کاربری</label>
+                <input type="text" name="username" required placeholder="نام کاربری خود را وارد کنید">
+            </div>
+            <div class="form-group">
+                <label>رمز عبور</label>
+                <input type="password" name="password" required placeholder="رمز عبور خود را وارد کنید">
+            </div>
+            <button type="submit" class="btn-primary big">ورود</button>
+        </form>
+        <p class="auth-link">حساب ندارید؟ <a href="/register">ثبت‌نام کنید</a></p>
+    </div>
+</div>
+{% endblock %}

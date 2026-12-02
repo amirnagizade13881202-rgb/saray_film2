@@ -1,0 +1,167 @@
+
+{% extends "base.html" %}
+
+{% block title %}وبلاگ | سارای فیلم{% endblock %}
+
+{% block head %}
+<style>
+    .blog-page {
+        max-width: 1150px;
+        margin: 0 auto;
+        padding: 55px 20px;
+    }
+
+    .blog-heading {
+        text-align: center;
+        margin-bottom: 45px;
+    }
+
+    .blog-heading .eyebrow {
+        color: var(--primary);
+        font-size: 14px;
+        font-weight: bold;
+        margin-bottom: 12px;
+    }
+
+    .blog-heading h1 {
+        font-size: clamp(28px, 5vw, 42px);
+        margin-bottom: 15px;
+    }
+
+    .blog-heading p {
+        color: var(--muted);
+        line-height: 2;
+    }
+
+    .blog-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 24px;
+    }
+
+    .blog-card {
+        background: var(--card, #1a1a2e);
+        border: 1px solid rgba(255,255,255,.07);
+        border-radius: 18px;
+        padding: 25px;
+        display: flex;
+        flex-direction: column;
+        transition: .25s ease;
+        min-height: 260px;
+    }
+
+    .blog-card:hover {
+        transform: translateY(-6px);
+        border-color: var(--primary);
+        box-shadow: 0 12px 30px rgba(0,0,0,.2);
+    }
+
+    .blog-card-icon {
+        width: 48px;
+        height: 48px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 14px;
+        background: rgba(225,29,72,.12);
+        color: var(--primary);
+        font-size: 21px;
+        margin-bottom: 20px;
+    }
+
+    .blog-card h2 {
+        font-size: 20px;
+        line-height: 1.8;
+        margin-bottom: 12px;
+    }
+
+    .blog-date {
+        color: var(--muted);
+        font-size: 12px;
+        margin-bottom: 15px;
+    }
+
+    .blog-excerpt {
+        color: var(--muted);
+        line-height: 2;
+        font-size: 14px;
+        flex: 1;
+        white-space: pre-line;
+    }
+
+    .blog-read-more {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--primary);
+        text-decoration: none;
+        font-weight: bold;
+        margin-top: 20px;
+    }
+
+    .blog-empty {
+        text-align: center;
+        padding: 55px 20px;
+        color: var(--muted);
+        background: var(--card, #1a1a2e);
+        border-radius: 18px;
+    }
+
+    .blog-empty i {
+        font-size: 40px;
+        color: var(--primary);
+        margin-bottom: 15px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="blog-page">
+
+    <div class="blog-heading">
+        <div class="eyebrow">MAGAZINE • SARAY FILM</div>
+        <h1>وبلاگ سارای فیلم</h1>
+        <p>مطالب آموزشی، ایده‌های خلاقانه و تازه‌ترین مطالب دنیای هدیه و چاپ</p>
+    </div>
+
+    {% if posts %}
+        <div class="blog-grid">
+
+            {% for post in posts %}
+                <article class="blog-card">
+
+                    <div class="blog-card-icon">
+                        <i class="fa-solid fa-book-open"></i>
+                    </div>
+
+                    <h2>{{ post.title }}</h2>
+
+                    <div class="blog-date">
+                        <i class="fa-regular fa-calendar"></i>
+                        {{ post.created_at.strftime('%Y/%m/%d') }}
+                        <span> | </span>
+                        <i class="fa-regular fa-user"></i>
+                        {{ post.author or "تیم سارای فیلم" }}
+                    </div>
+
+                    <p class="blog-excerpt">{{ post.content[:180] }}{% if post.content|length > 180 %}...{% endif %}</p>
+
+                    <a href="{{ url_for('blog_post', slug=post.slug) }}" class="blog-read-more">
+                        مطالعه مقاله
+                        <i class="fa-solid fa-arrow-left"></i>
+                    </a>
+
+                </article>
+            {% endfor %}
+
+        </div>
+    {% else %}
+        <div class="blog-empty">
+            <i class="fa-regular fa-newspaper"></i>
+            <h2>هنوز مقاله‌ای منتشر نشده است</h2>
+            <p>به‌زودی مطالب جدیدی در وبلاگ سارای فیلم قرار می‌گیرد.</p>
+        </div>
+    {% endif %}
+
+</section>
+{% endblock %}

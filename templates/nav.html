@@ -1,0 +1,34 @@
+<header class="navbar">
+    <div class="container nav-inner">
+        <a href="/" class="logo">
+            <i class="fa-solid fa-film"></i> سارای <span>فیلم</span>
+        </a>
+        
+        <form action="/" method="GET" class="search-box">
+            <input type="text" name="q" placeholder="جستجوی محصول..." value="{{ request.args.get('q', '') }}">
+            <button type="submit"><i class="fa-solid fa-search"></i></button>
+        </form>
+
+        <nav class="nav-links">
+            <a href="/">صفحه اصلی</a>
+            <a href="/portfolio">نمونه کارها</a>
+            <a href="/blog">وبلاگ</a>
+            <a href="/faq">سوالات متداول</a>
+            
+            {% if current_user.is_authenticated %}
+                {% if current_user.is_admin %}
+                    <a href="/admin" style="color: var(--primary); font-weight: bold;">
+                        <i class="fa-solid fa-gauge"></i> پنل
+                    </a>
+                {% endif %}
+                <a href="/profile" style="color: var(--muted);">
+                    <i class="fa-solid fa-user"></i> {{ current_user.username }}
+                </a>
+                <a href="/logout" class="btn-outline">خروج</a>
+            {% else %}
+                <a href="/login">ورود</a>
+                <a href="/register" class="btn-primary">ثبت‌نام</a>
+            {% endif %}
+        </nav>
+    </div>
+</header>

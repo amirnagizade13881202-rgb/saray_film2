@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}مدیریت کد تخفیف | سارای فیلم{% endblock %}
+
+{% block content %}
+<div class="container admin-page">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+        <h1><i class="fa-solid fa-tags"></i> مدیریت کدهای تخفیف</h1>
+        <a href="/admin" class="btn-outline">بازگشت به داشبورد</a>
+    </div>
+
+    <div class="admin-form-box">
+        <h3>افزودن کد تخفیف جدید</h3>
+        <form method="POST" action="/admin/discounts/add" class="form-row">
+            <input type="text" name="code" placeholder="کد تخفیف (مثلا: OFF20)" required>
+            <input type="number" name="percent" placeholder="درصد تخفیف (1-100)" min="1" max="100" required>
+            <input type="text" name="description" placeholder="توضیحات (مثلا: تخفیف ویژه عید)" style="flex: 2;">
+            <button type="submit" class="btn-primary">افزودن</button>
+        </form>
+    </div>
+
+    <table class="admin-table">
+        <thead>
+            <tr>
+                <th>کد</th>
+                <th>درصد</th>
+                <th>توضیحات</th>
+                <th>وضعیت</th>
+                <th>عملیات</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for d in discounts %}
+            <tr>
+                <td style="color: var(--primary); font-weight: bold;">{{ d.code }}</td>
+                <td>{{ d.percent }}%</td>
+                <td>{{ d.description }}</td>
+                <td>
+                    {% if d.is_active %}
+                        <span class="status-badge status-delivered">فعال</span>
+                    {% else %}
+                        <span class="status-badge status-cancelled">غیرفعال</span>
+                    {% endif %}
+                </td>
+                <td>
+                    <form method="POST" action="/admin/discounts/toggle/{{ d.id }}" style="display:inline;">
+                        <button type="submit" class="btn-outline" style="padding: 5px 10px; font-size: 12px;">تغییر وضعیت</button>
+                    </form>
+                    <form method="POST" action="/admin/discounts/delete/{{ d.id }}" style="display:inline;">
+                        <button type="submit" class="remove-btn" style="padding: 5px 10px; font-size: 12px;" onclick="return confirm('حذف شود؟')">حذف</button>
+                    </form>
+                </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="5" style="text-align:center;">هیچ کد تخفیفی وجود ندارد.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

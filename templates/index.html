@@ -1,0 +1,152 @@
+{% extends "base.html" %}
+
+{% block title %}صفحه اصلی | سارای فیلم{% endblock %}
+
+{% block content %}
+<style>
+    .filter-bar { display: flex; justify-content: center; margin-bottom: 30px; position: relative; z-index: 100; }
+    .categories-dropdown { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; align-items: center; }
+    .dropdown { position: relative; display: inline-block; }
+    .cat-chip { display: inline-block; padding: 8px 18px; background: var(--card); color: var(--text); text-decoration: none; border-radius: 20px; font-size: 14px; border: 1px solid var(--border); transition: 0.2s; cursor: pointer; }
+    .cat-chip:hover, .cat-chip.active { background: var(--primary); color: white; border-color: var(--primary); }
+    .dropdown-content { display: none; position: absolute; background: var(--card-2); min-width: 160px; box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.5); z-index: 999; border-radius: 10px; border: 1px solid var(--border); top: 100%; right: 0; margin-top: 5px; overflow: hidden; }
+    .dropdown-content.show { display: block; }
+    .dropdown-content a { color: var(--text); padding: 12px 16px; text-decoration: none; display: block; font-size: 13px; transition: 0.2s; border-bottom: 1px solid var(--border); }
+    .dropdown-content a:last-child { border-bottom: none; }
+    .dropdown-content a:hover { background: var(--primary); color: white; }
+    
+    .product-code-badge {
+        background: var(--card-2);
+        color: var(--primary);
+        padding: 5px 12px;
+        border-radius: 8px;
+        font-size: 13px;
+        font-weight: bold;
+        border: 1px dashed var(--primary);
+    }
+</style>
+
+<div class="container">
+    <!-- باکس کد تخفیف -->
+    {% if active_discount %}
+    <div style="margin-top: 20px;">
+        <div style="background: var(--primary); color: white; padding: 15px; border-radius: 10px; text-align: center; font-weight: bold; box-shadow: 0 4px 15px rgba(225, 29, 72, 0.4);">
+            <i class="fa-solid fa-tags"></i> 
+            کد تخفیف ویژه: <span style="background: white; color: var(--primary); padding: 4px 10px; border-radius: 5px; margin: 0 10px;">{{ active_discount.code }}</span>
+            {{ active_discount.description }}
+        </div>
+    </div>
+    {% endif %}
+
+    <section class="hero">
+        <h1>به <span>سارای فیلم</span> خوش آمدید</h1>
+        <p>دنیای تابلوهای موزیکال، لیوان‌های حرارتی و قاب عکس‌های خاص</p>
+        <a href="#products" class="btn-primary" style="display: inline-block; margin-top: 20px;">مشاهده محصولات</a>
+    </section>
+
+    <!-- فیلتر دسته‌بندی -->
+    <section class="filter-bar">
+        <div class="categories-dropdown">
+            <a href="/" class="cat-chip {% if current_category == 'all' and not current_subcategory %}active{% endif %}">همه</a>
+            
+            {% for cat in categories %}
+                <div class="dropdown">
+                    <div class="cat-chip {% if current_category == cat.slug %}active{% endif %}" onclick="toggleDropdown(this)">
+                        {{ cat.name }} <i class="fa-solid fa-chevron-down" style="font-size: 10px; margin-right: 5px;"></i>
+                    </div>
+                    {% if cat.subcategories %}
+                        <div class="dropdown-content">
+                            {% for sub in cat.subcategories %}
+                                <a href="/?category={{ cat.slug }}&subcategory={{ sub.slug }}">{{ sub.name }}</a>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- لیست محصولات -->
+    <section id="products" class="product-grid" style="margin-top: 20px;">
+        {% if products %}
+            {% for product in products %}
+                <div class="product-card" onclick="window.location.href='/product/{{ product.id }}'" style="cursor: pointer;">
+                    <div class="img-wrap">
+                        <img src="{{ product.image if product.image else 'https://via.placeholder.com/250' }}" alt="{{ product.name }}">
+                    </div>
+                    <div class="product-body">
+                        <h3>{{ product.name }}</h3>
+                        <p class="cat-tag">{{ product.category.name }}</p>
+                        
+                        <div class="price-row">
+                            <div class="prices">
+                                {% if product.old_price %}
+                                    <span class="old-price">{{ "{:,}".format(product.old_price) }}</span>
+                                {% endif %}
+                                <span class="price">{{ "{:,}".format(product.price) }} <small>تومان</small></span>
+                            </div>
+                            <div class="product-code-badge">SF-{{ product.id }}</div>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        {% else %}
+            <div class="empty">هنوز محصولی اضافه نشده است. 🎨</div>
+        {% endif %}
+    </section>
+
+    <section class="features-section" style="margin-top: 50px;">
+        <h2>چرا سارای فیلم؟</h2>
+        <div class="features-grid">
+            <a href="/feature/gift-wrap" class="feature-box">
+                <i class="fa-solid fa-gift"></i>
+                <h3>بسته‌بندی کادویی</h3>
+                <p>تمامی سفارشات در بسته‌بندی شیک و محکم ارسال می‌شوند.</p>
+            </a>
+            <a href="/feature/fast-shipping" class="feature-box">
+                <i class="fa-solid fa-truck-fast"></i>
+                <h3>ارسال سریع</h3>
+                <p>آماده‌سازی و ارسال سفارشات در کوتاه‌ترین زمان ممکن.</p>
+            </a>
+            <a href="/feature/custom-design" class="feature-box">
+                <i class="fa-solid fa-palette"></i>
+                <h3>طراحی اختصاصی</h3>
+                <p>امکان شخصی‌سازی کامل محصولات با سلیقه و عکس شما.</p>
+            </a>
+            <a href="/feature/real-support" class="feature-box">
+                <i class="fa-solid fa-headset"></i>
+                <h3>پشتیبانی واقعی</h3>
+                <p>پاسخگویی به سوالات شما از طریق روبیکا و تماس تلفنی.</p>
+            </a>
+        </div>
+    </section>
+
+</div>
+
+<script>
+    function toggleDropdown(element) {
+        var dropdowns = document.getElementsByClassName("dropdown-content");
+        for (var i = 0; i < dropdowns.length; i++) {
+            var openDropdown = dropdowns[i];
+            if (openDropdown !== element.nextElementSibling) {
+                openDropdown.classList.remove('show');
+            }
+        }
+        var content = element.nextElementSibling;
+        if (content) {
+            content.classList.toggle("show");
+        }
+    }
+    window.onclick = function(event) {
+        if (!event.target.matches('.cat-chip')) {
+            var dropdowns = document.getElementsByClassName("dropdown-content");
+            for (var i = 0; i < dropdowns.length; i++) {
+                var openDropdown = dropdowns[i];
+                if (openDropdown.classList.contains('show')) {
+                    openDropdown.classList.remove('show');
+                }
+            }
+        }
+    }
+</script>
+{% endblock %}

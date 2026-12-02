@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}گالری نمونه کارها | سارای فیلم{% endblock %}
+
+{% block content %}
+<div class="container" style="padding: 60px 20px; max-width: 900px; margin: 0 auto;">
+    <div style="text-align: center; margin-bottom: 50px;">
+        <h1 style="color: var(--primary); font-size: 36px; margin-bottom: 10px;">گالری نمونه کارها</h1>
+        <p style="color: var(--muted);">نگاهی به دنیای هنر و ثبت لحظات ناب با دوربین سارای فیلم</p>
+    </div>
+
+    {% for item in items %}
+    <div class="profile-box" style="margin-bottom: 30px;">
+        <h2 style="color: var(--primary); margin-bottom: 15px;">{{ item.title }}</h2>
+        {% if item.image %}
+        <div style="border-radius: 15px; overflow: hidden; margin-bottom: 15px; max-height: 400px; text-align: center; background: #000;">
+            <img src="{{ item.image }}" alt="{{ item.title }}" style="width: 100%; object-fit: contain; max-height: 400px;">
+        </div>
+        {% endif %}
+        <p style="color: var(--text); line-height: 1.8; margin-bottom: 20px;">{{ item.description }}</p>
+        
+        <hr style="border-color: var(--border); margin-bottom: 20px;">
+        
+        <h4 style="color: var(--muted); margin-bottom: 15px;">نظرات:</h4>
+        <div style="margin-bottom: 20px;">
+            {% for c in item.comments %}
+                <div class="comment-item" style="margin-bottom: 10px;">
+                    <div class="comment-header">
+                        <strong>{{ c.user.username }}</strong>
+                        <span>{{ c.created_at.strftime('%Y/%m/%d') }}</span>
+                    </div>
+                    <div class="comment-text">{{ c.comment }}</div>
+                </div>
+            {% else %}
+                <p style="color: var(--muted); font-size: 13px;">هنوز نظری ثبت نشده است.</p>
+            {% endfor %}
+        </div>
+        
+        {% if current_user.is_authenticated %}
+        <form method="POST" action="/portfolio/{{ item.id }}/comment" style="display: flex; gap: 10px;">
+            <input type="text" name="comment" placeholder="نظر خود را بنویسید..." required style="flex: 1; padding: 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--card-2); color: var(--text);">
+            <button type="submit" class="btn-primary">ثبت</button>
+        </form>
+        {% else %}
+        <p style="color: var(--muted); font-size: 13px;">برای ثبت نظر ابتدا <a href="/login" style="color: var(--primary);">وارد شوید</a>.</p>
+        {% endif %}
+    </div>
+    {% else %}
+    <div class="empty">هنوز نمونه کاری اضافه نشده است.</div>
+    {% endfor %}
+</div>
+{% endblock %}

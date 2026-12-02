@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block title %}{{ feature.title }} | سارای فیلم{% endblock %}
+
+{% block content %}
+<div class="container" style="padding: 60px 20px; max-width: 800px; margin: 0 auto;">
+    <div class="profile-box" style="text-align: center; padding: 50px 30px;">
+        <i class="fa-solid {{ feature.icon }}" style="font-size: 60px; color: var(--primary); margin-bottom: 25px;"></i>
+        
+        <h1 style="color: var(--text); margin-bottom: 25px; font-size: 28px;">{{ feature.title }}</h1>
+        
+        <p style="line-height: 2.2; color: var(--muted); font-size: 16px; text-align: justify; margin-bottom: 40px;">
+            {{ feature.full }}
+        </p>
+        
+        <a href="/" class="btn-primary big" style="max-width: 250px; margin: 0 auto;">بازگشت به صفحه اصلی</a>
+    </div>
+</div>
+{% endblock %}
